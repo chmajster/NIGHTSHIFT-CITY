@@ -1,14 +1,14 @@
 # Agent progress
 Integration branch: main
-Journal events: 13
+Journal events: 22
 
-done: 1 | running: 2 | todo: 45
+done: 2 | running: 1 | todo: 45
 
 | Task | Status | Ready | Owner | Title |
 |---|---|---|---|---|
 | M00 | done | - | build-01 | Inventory and build feasibility |
 | M01 | running | - | build-01 | Bootstrap runnable UE project |
-| M02 | running | - | arch-01 | Architecture and measured interfaces |
+| M02 | done | - | arch-01 | Architecture and measured interfaces |
 | M03 | todo | - | - | Core services and contract tests |
 | M04 | todo | - | - | Automation and evidence pipeline |
 | M05 | todo | - | - | Gate: working foundation |
@@ -61,17 +61,9 @@ done: 1 | running: 2 | todo: 45
 - Branch: task/M01
 - Worktree: D:\Github\PROJECT UNDERWORLD\NIGHTSHIFT-CITY\.work\M01
 - Last commit: f60739861c04a5bd2453e4f8111cf059c8e77c59
-- Updated UTC: 2026-12-19T01:20:45+00:00
-- Lease: 2026-12-19T01:50:45+00:00
-- Last note: Bootstrap project, target files, scripts and report
-- Next: Verify engine API and flags
-
-### M02 — running (arch-01)
-- Branch: task/M02
-- Worktree: D:\Github\PROJECT UNDERWORLD\NIGHTSHIFT-CITY\.work\M02
-- Last commit: f60739861c04a5bd2453e4f8111cf059c8e77c59
-- Updated UTC: 2026-12-19T01:20:51+00:00
-- Lease: 2026-12-19T01:50:51+00:00
-- Last note: Draft ADR 002 and contract checks, no edits yet
-- Next: Check UE 5.8.4 subsystem, time, IDs and physics APIs
+- Updated UTC: 2026-12-19T01:21:52+00:00
+- Lease: 2026-12-19T01:51:52+00:00
+- Last note: Compile standalone game target; starting command: python Scripts/ue.py game
+- Next: Inspect UBT result
+- Evidence: D:\Github\PROJECT UNDERWORLD\NIGHTSHIFT-CITY\.git\agent-state\logs\20261219T012152Z-3443242d.log
 
