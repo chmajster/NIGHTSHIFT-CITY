@@ -1,0 +1,5 @@
+# 22 — World rigid bodies and physical props
+
+Read AGENTS.md, 01_WORKER.md, task registry, specs/02_PHYSICS.md and 04_WEATHER_WORLD.md. Implement data-driven generic physical props (containers, street furniture, movable barriers), scalable mass/density/inertia, shape/collision fidelity, friction/restitution, sleep/wake, constraints and simple breakable state where justified. Distinguish dynamic, static and decorative objects; near-player simulation only where useful. Use Chaos solver and verify current UE support. Avoid per-frame artificial impulses and arbitrary clipping; bound debris lifetime and collision channels. Keep damage/gameplay event consumers separate from solver.
+
+Acceptance: repeatable drop/bounce, sliding dry/wet, stacking/resting, isolated vehicle-prop impact and contact load tests. Document mass, material, experiment geometry, collision configuration, timestep, variance and tolerances. No persistent penetration, free energy, tunneling at defined test speeds, non-finite states or runaway active-body count. Calibrate/LOD before adding more objects. Check camera/player interactions. Record actual test evidence, checkpoint and submit per workflow.

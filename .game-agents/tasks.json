@@ -1,0 +1,812 @@
+{
+  "schema_version": 1,
+  "default_target": "M4G",
+  "tasks": [
+    {
+      "id": "M00",
+      "milestone": "M0",
+      "title": "Inventory and build feasibility",
+      "role_prompt": "prompts/04_BUILD_ENGINE.md",
+      "specs": [
+        "specs/01_ARCHITECTURE.md",
+        "specs/06_QUALITY.md",
+        "specs/07_WORKFLOW.md"
+      ],
+      "depends_on": [],
+      "scope": "Docs/ADR, Docs/TestReports, local environment; no project config yet",
+      "deliverables": "Inventory UE/compiler/git, existing repo, available agent tools, hardware, blocker report",
+      "acceptance": "Exact detected versions/paths, commands, actual results; if UE absent, mark missing engine and unblock tooling only. Document UE runtime blocker."
+    },
+    {
+      "id": "M01",
+      "milestone": "M0",
+      "title": "Bootstrap runnable UE project",
+      "role_prompt": "prompts/04_BUILD_ENGINE.md",
+      "specs": [
+        "specs/01_ARCHITECTURE.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M00"
+      ],
+      "scope": "uproject, Source targets/build, Config base, Scripts, Git ignore",
+      "deliverables": "Minimal C++ project, compatible modules/plugins, build/run commands, test map",
+      "acceptance": "Build editor/game targets, launch blank level, actual logs; no pretend build if UE missing."
+    },
+    {
+      "id": "M02",
+      "milestone": "M0",
+      "title": "Architecture and measured interfaces",
+      "role_prompt": "prompts/05_CORE_ARCHITECT.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/01_ARCHITECTURE.md",
+        "specs/02_PHYSICS.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M00"
+      ],
+      "scope": "Docs/ADR and contracts docs, interface drafts only",
+      "deliverables": "ADR modules, units/tick, IDs, event/telemetry contracts, licensing and repo layout",
+      "acceptance": "Peer check for no cycles, actual engine capability verified where needed; identify ownership/interface tests."
+    },
+    {
+      "id": "M03",
+      "milestone": "M0",
+      "title": "Core services and contract tests",
+      "role_prompt": "prompts/05_CORE_ARCHITECT.md",
+      "specs": [
+        "specs/01_ARCHITECTURE.md",
+        "specs/02_PHYSICS.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M01",
+        "M02"
+      ],
+      "scope": "Source/Core and Tests/Core, shared interface types",
+      "deliverables": "Stable IDs, clock/config/surface contracts, event and telemetry foundations",
+      "acceptance": "Compile, contract tests for unit conversion, time, invalid config, IDs, lifecycle; evidence."
+    },
+    {
+      "id": "M04",
+      "milestone": "M0",
+      "title": "Automation and evidence pipeline",
+      "role_prompt": "prompts/20_QUALITY_PERFORMANCE.md",
+      "specs": [
+        "specs/06_QUALITY.md",
+        "specs/07_WORKFLOW.md"
+      ],
+      "depends_on": [
+        "M01",
+        "M02"
+      ],
+      "scope": "Scripts/Test, Tests framework, Docs/TestReports, CI configuration",
+      "deliverables": "Test runner for actual UE version, smoke wrapper, result collection, baseline report",
+      "acceptance": "Runner returns failure on failing fixture, produces command/exit/log report, verified smoke; CI absent explicitly disclosed."
+    },
+    {
+      "id": "M05",
+      "milestone": "M0",
+      "title": "Gate: working foundation",
+      "role_prompt": "prompts/21_RELEASE_EXPANSION.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M03",
+        "M04"
+      ],
+      "scope": "Integration verification only, Docs/TestReports",
+      "deliverables": "Clean build, empty level boot, core test run, integration baseline",
+      "acceptance": "All M0 mandatory gate evidence, real runtime boot and compile. If no engine installed, remain blocked."
+    },
+    {
+      "id": "M10",
+      "milestone": "M1",
+      "title": "Physical test level and telemetry fixtures",
+      "role_prompt": "prompts/06_PHYSICS_LAB.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M05"
+      ],
+      "scope": "Content/Tests physics map, Tests/PhysicsFixtures",
+      "deliverables": "Flat dry/wet tracks, slope, ramp/curb, skidpad and input/metric logger",
+      "acceptance": "Map collision/surface markers correct, test replay and bounded units, repeated known fixture."
+    },
+    {
+      "id": "M11",
+      "milestone": "M1",
+      "title": "Player movement and input",
+      "role_prompt": "prompts/09_CHARACTER.md",
+      "specs": [
+        "specs/01_ARCHITECTURE.md",
+        "specs/02_PHYSICS.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M05"
+      ],
+      "scope": "Source/Player, Content/Characters, player test map",
+      "deliverables": "C++ input and locomotion, camera, capsule, acceleration/braking, gait modes",
+      "acceptance": "Character course, collision/step/slope, 30/60/120 fps comparison, input remap architecture."
+    },
+    {
+      "id": "M12",
+      "milestone": "M1",
+      "title": "Baseline vehicle body and suspension",
+      "role_prompt": "prompts/07_VEHICLE_DYNAMICS.md",
+      "specs": [
+        "specs/02_PHYSICS.md"
+      ],
+      "depends_on": [
+        "M10"
+      ],
+      "scope": "Source/Vehicles chassis, Content/Vehicles baseline",
+      "deliverables": "Original generic car chassis, wheel collision, mass/COM, spring/damping, surface contact",
+      "acceptance": "Static sag/load test, curb/ramp settlement and stability, no NaN or tunnel."
+    },
+    {
+      "id": "M13",
+      "milestone": "M1",
+      "title": "Powertrain and braking",
+      "role_prompt": "prompts/08_POWERTRAIN.md",
+      "specs": [
+        "specs/02_PHYSICS.md"
+      ],
+      "depends_on": [
+        "M12"
+      ],
+      "scope": "Source/Vehicles powertrain/control, vehicle config data",
+      "deliverables": "Torque/RPM/gear curve, acceleration, brake/reverse, resistance and assists skeleton",
+      "acceptance": "0–100 dry target and 100–0 dry target, gear/RPM telemetry/coast, repeated runs."
+    },
+    {
+      "id": "M14",
+      "milestone": "M1",
+      "title": "Tire handling and surfaces",
+      "role_prompt": "prompts/07_VEHICLE_DYNAMICS.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/04_WEATHER_WORLD.md"
+      ],
+      "depends_on": [
+        "M13"
+      ],
+      "scope": "Source/Vehicles tires/surface adapter, surface test data",
+      "deliverables": "Combined-slip handling, dry/wet/gravel grip setup, optional calibrated assists",
+      "acceptance": "Skidpad, dry/wet braking difference, combined slip, frame rate comparison and documented actual curves."
+    },
+    {
+      "id": "M15",
+      "milestone": "M1",
+      "title": "Character animation, IK and collision response",
+      "role_prompt": "prompts/09_CHARACTER.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M11"
+      ],
+      "scope": "Content/Characters animation, Source/Player locomotion presentation",
+      "deliverables": "Original/authorized placeholder animations, gait alignment, foot contact, landing response",
+      "acceptance": "Course animation and capsule behavior, no severe foot slide or impossible state; asset manifest."
+    },
+    {
+      "id": "M16",
+      "milestone": "M1",
+      "title": "Seat occupancy / driving controls",
+      "role_prompt": "prompts/10_VEHICLE_INTERACTION.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M11",
+        "M13"
+      ],
+      "scope": "Source/Interaction and vehicle occupancy, Content/Tests interaction",
+      "deliverables": "Enter/exit valid seats, transfer possession, camera/input switching, exit obstruction",
+      "acceptance": "Seat occupancy tests, blocked exit/duplicate seat, input transfer, basic driving loop."
+    },
+    {
+      "id": "M19",
+      "milestone": "M1",
+      "title": "World rigid-body objects and material contacts",
+      "role_prompt": "prompts/22_WORLD_DYNAMICS.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/04_WEATHER_WORLD.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M10",
+        "M12"
+      ],
+      "scope": "Source/Physics/Props and Content/Tests/PropLab",
+      "deliverables": "Generic dynamic props with calibrated mass, collision, contact materials, sleep/wake and simple constrained/breakable states",
+      "acceptance": "Drop/bounce, sliding/stacking, vehicle-prop impact and active-body budget tests; no persistent penetration, tunneling at defined speeds, NaN or free energy."
+    },
+    {
+      "id": "M17",
+      "milestone": "M1",
+      "title": "Physics and collision calibration suite",
+      "role_prompt": "prompts/06_PHYSICS_LAB.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M14",
+        "M15",
+        "M16",
+        "M19"
+      ],
+      "scope": "Tests/Physics, Docs/TestReports",
+      "deliverables": "Full matrix, telemetry and thresholds, repeated tests; collision suite",
+      "acceptance": "Actual 3+ runs by scenario where relevant; targets/tolerances met or failure tracked; 15-min stability."
+    },
+    {
+      "id": "M18",
+      "milestone": "M1",
+      "title": "Gate: movement and vehicle sandbox",
+      "role_prompt": "prompts/21_RELEASE_EXPANSION.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/02_PHYSICS.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M17"
+      ],
+      "scope": "Integration verify, Docs/TestReports",
+      "deliverables": "Playable test sandbox with drive/walk/seat and calibrated car",
+      "acceptance": "Run build/smoke; acceptance M1 tests and logs, no P0/P1."
+    },
+    {
+      "id": "M20",
+      "milestone": "M2",
+      "title": "Original district graybox",
+      "role_prompt": "prompts/11_WORLD_ROADS.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/04_WEATHER_WORLD.md"
+      ],
+      "depends_on": [
+        "M18"
+      ],
+      "scope": "Content/World/Graybox, Docs/Design",
+      "deliverables": "District geometry, roads, sidewalks, fictional POIs, collision and scale",
+      "acceptance": "Drive and walk routes; blocked/accessible geometry checked; no copied layout."
+    },
+    {
+      "id": "M21",
+      "milestone": "M2",
+      "title": "Road and lane graph",
+      "role_prompt": "prompts/11_WORLD_ROADS.md",
+      "specs": [
+        "specs/01_ARCHITECTURE.md",
+        "specs/03_NPC_TRAFFIC.md"
+      ],
+      "depends_on": [
+        "M20"
+      ],
+      "scope": "Source/World/Roads and road data",
+      "deliverables": "Lane IDs, route queries, intersections, signals, legal turn and crossing metadata",
+      "acceptance": "Graph validation and test routes including invalid paths; junction state and crossing semantics."
+    },
+    {
+      "id": "M22",
+      "milestone": "M2",
+      "title": "Navigation and streaming",
+      "role_prompt": "prompts/11_WORLD_ROADS.md",
+      "specs": [
+        "specs/03_NPC_TRAFFIC.md",
+        "specs/04_WEATHER_WORLD.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M21"
+      ],
+      "scope": "Source/World/Streaming, Content/World nav",
+      "deliverables": "Navmesh and streaming setup with stable POI and road IDs",
+      "acceptance": "Boundary traversals, stable collision/navigation and no critical holes, record hitches."
+    },
+    {
+      "id": "M23",
+      "milestone": "M2",
+      "title": "Traffic path following and headway",
+      "role_prompt": "prompts/12_TRAFFIC_AI.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/03_NPC_TRAFFIC.md"
+      ],
+      "depends_on": [
+        "M21",
+        "M14"
+      ],
+      "scope": "Source/AI/Traffic controller",
+      "deliverables": "Vehicle AI uses steering/brake/throttle, lane routing, safe following",
+      "acceptance": "Curve/lane follow, lead braking, queues, no transform drive in near LOD."
+    },
+    {
+      "id": "M24",
+      "milestone": "M2",
+      "title": "Signal and junction traffic",
+      "role_prompt": "prompts/12_TRAFFIC_AI.md",
+      "specs": [
+        "specs/03_NPC_TRAFFIC.md"
+      ],
+      "depends_on": [
+        "M23"
+      ],
+      "scope": "Source/AI/Traffic intersection logic, test level",
+      "deliverables": "Signal handling, yield, turns, merging, bounded deadlock recovery",
+      "acceptance": "Controlled junction nominal zero violations/avoidable collisions, delayed queue tests."
+    },
+    {
+      "id": "M25",
+      "milestone": "M2",
+      "title": "Pedestrian navigation and routine",
+      "role_prompt": "prompts/13_PEDESTRIAN_AI.md",
+      "specs": [
+        "specs/03_NPC_TRAFFIC.md",
+        "specs/04_WEATHER_WORLD.md"
+      ],
+      "depends_on": [
+        "M22",
+        "M11"
+      ],
+      "scope": "Source/AI/Pedestrians, pedestrian data and tests",
+      "deliverables": "Nav paths, walking/idle/wait/cross state, schedules/goals",
+      "acceptance": "Routines, nav obstruction and bounded replan, no invalid path loop."
+    },
+    {
+      "id": "M26",
+      "milestone": "M2",
+      "title": "Crossing and vehicle/pedestrian interaction",
+      "role_prompt": "prompts/13_PEDESTRIAN_AI.md",
+      "specs": [
+        "specs/03_NPC_TRAFFIC.md"
+      ],
+      "depends_on": [
+        "M24",
+        "M25"
+      ],
+      "scope": "Source/AI shared crossing adapter, Tests/Traffic",
+      "deliverables": "Crossing eligibility, perception, vehicle yield and hazard reactions",
+      "acceptance": "Seeded crossing scenarios, controlled feasible yields, no avoidable collision, actual safety metrics."
+    },
+    {
+      "id": "M27",
+      "milestone": "M2",
+      "title": "Time and weather core",
+      "role_prompt": "prompts/15_WEATHER.md",
+      "specs": [
+        "specs/04_WEATHER_WORLD.md"
+      ],
+      "depends_on": [
+        "M18"
+      ],
+      "scope": "Source/Weather and weather data",
+      "deliverables": "Continuous clock/weather state, precipitation/fog/wind/temp and wetness",
+      "acceptance": "Clear-rain-fog-clear run, bounds, transition, seed consistency and wetness evolution."
+    },
+    {
+      "id": "M28",
+      "milestone": "M2",
+      "title": "Weather effects on physical and AI systems",
+      "role_prompt": "prompts/15_WEATHER.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/03_NPC_TRAFFIC.md",
+        "specs/04_WEATHER_WORLD.md"
+      ],
+      "depends_on": [
+        "M27",
+        "M26"
+      ],
+      "scope": "Source/Weather adapters, Tests/WeatherIntegration; coordinate interfaces",
+      "deliverables": "Surface wetness, calibrated traction, visibility and shelter reactions",
+      "acceptance": "Same braking scenario dry/wet, fog visibility, pedestrian routine; no direct coupling cycles."
+    },
+    {
+      "id": "M29",
+      "milestone": "M2",
+      "title": "Population and simulation LOD",
+      "role_prompt": "prompts/14_POPULATION_LOD.md",
+      "specs": [
+        "specs/03_NPC_TRAFFIC.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M22",
+        "M26",
+        "M28"
+      ],
+      "scope": "Source/AI/Population and LOD",
+      "deliverables": "Population budget, schedule/spawn, near/far fidelity promotion and stable identity",
+      "acceptance": "Density runs, p95/CPU/memory, no in-view pop or teleport, no replan storms."
+    },
+    {
+      "id": "M2G",
+      "milestone": "M2",
+      "title": "Gate: living district",
+      "role_prompt": "prompts/21_RELEASE_EXPANSION.md",
+      "specs": [
+        "specs/03_NPC_TRAFFIC.md",
+        "specs/04_WEATHER_WORLD.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M29"
+      ],
+      "scope": "Integration verify, Docs/TestReports",
+      "deliverables": "End-to-end district with traffic, pedestrians, weather, player and vehicle",
+      "acceptance": "10-min seeded traffic test, weather transition and traversal, actual performance baseline and known limits."
+    },
+    {
+      "id": "M30",
+      "milestone": "M3",
+      "title": "Interaction and mission state contracts",
+      "role_prompt": "prompts/16_GAMEPLAY.md",
+      "specs": [
+        "specs/01_ARCHITECTURE.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M2G"
+      ],
+      "scope": "Source/Gameplay interaction and objective data",
+      "deliverables": "Eligibility checks, mission data/state events, progress/failure/retry",
+      "acceptance": "Automated objective transitions incl invalid requests, no duplicate rewards."
+    },
+    {
+      "id": "M31",
+      "milestone": "M3",
+      "title": "Vehicle collision damage and recovery",
+      "role_prompt": "prompts/10_VEHICLE_INTERACTION.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M2G"
+      ],
+      "scope": "Source/Vehicles/Damage and recovery tests",
+      "deliverables": "Damage severity/thresholds, occupancy/impact recovery; cosmetic separation",
+      "acceptance": "Collision tests, no repeat impact damage, recovery/blocked exit, no invalid state."
+    },
+    {
+      "id": "M32",
+      "milestone": "M3",
+      "title": "Persistence foundation",
+      "role_prompt": "prompts/17_PERSISTENCE.md",
+      "specs": [
+        "specs/01_ARCHITECTURE.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M30",
+        "M31"
+      ],
+      "scope": "Source/Persistence and save tests",
+      "deliverables": "Versioned schema, atomic backup/replace, stable IDs, migration and corruption handling",
+      "acceptance": "Restart roundtrip, previous schema/invalid data, backups preserved, safe restore."
+    },
+    {
+      "id": "M33",
+      "milestone": "M3",
+      "title": "Courier/delivery mission",
+      "role_prompt": "prompts/16_GAMEPLAY.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M30",
+        "M31"
+      ],
+      "scope": "Content/Missions/Delivery, Source/Gameplay mission-specific",
+      "deliverables": "Original 10–20 min mission through district with route choice and weather",
+      "acceptance": "Success/failure/retry, interaction rules and no mission softlock."
+    },
+    {
+      "id": "M34",
+      "milestone": "M3",
+      "title": "Roadside assistance systemic interaction",
+      "role_prompt": "prompts/16_GAMEPLAY.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M33"
+      ],
+      "scope": "Content/Missions/Assistance and specific gameplay",
+      "deliverables": "Original second interaction on disabled vehicle, state and completion logic",
+      "acceptance": "Success/fail/invalid request, no state conflict with delivery."
+    },
+    {
+      "id": "M35",
+      "milestone": "M3",
+      "title": "Save integration and mid-mission restore",
+      "role_prompt": "prompts/17_PERSISTENCE.md",
+      "specs": [
+        "specs/04_WEATHER_WORLD.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M32",
+        "M34"
+      ],
+      "scope": "Source/Persistence adapters, Tests/SaveIntegration",
+      "deliverables": "Save weather, active mission, player/occupied vehicle and world IDs",
+      "acceptance": "Actual restart mid-mission and occupied vehicle, weather/clock roundtrip, corrupt save test."
+    },
+    {
+      "id": "M36",
+      "milestone": "M3",
+      "title": "HUD/map/settings/accessibility",
+      "role_prompt": "prompts/18_PRESENTATION.md",
+      "specs": [
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M30"
+      ],
+      "scope": "Content/UI and Source/Presentation UI",
+      "deliverables": "Distinct HUD, map/minimap, basic settings, controls remapping, subtitle/text scale",
+      "acceptance": "Resolutions/settings/remap and mission/vehicle telemetry display tested; no copied UI."
+    },
+    {
+      "id": "M37",
+      "milestone": "M3",
+      "title": "Weather and vehicle audio/FX",
+      "role_prompt": "prompts/18_PRESENTATION.md",
+      "specs": [
+        "specs/04_WEATHER_WORLD.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M28",
+        "M31"
+      ],
+      "scope": "Content/Audio, Content/FX, Source/Presentation audio",
+      "deliverables": "Original/properly licensed audio, physics-driven engine/tire/surface, weather and ambience FX",
+      "acceptance": "State-driven sounds/FX correct, settings honored, asset manifest complete."
+    },
+    {
+      "id": "M38",
+      "milestone": "M3",
+      "title": "Original action sandbox and reactive city consequences",
+      "role_prompt": "prompts/23_ACTION_GAMEPLAY.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/03_NPC_TRAFFIC.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M31",
+        "M34",
+        "M35"
+      ],
+      "scope": "Source/Gameplay/Response and Content/Tests/Response",
+      "deliverables": "Fictional public-disturbance/reactive challenge with condition/recovery, observed event response, pursuit/avoidance, escalation/cooldown and return to exploration",
+      "acceptance": "Event and state transition tests, bounded perception, recovery/failure and save consistency; no mission softlock, omniscient AI or copied systems."
+    },
+    {
+      "id": "M3G",
+      "milestone": "M3",
+      "title": "Gate: complete gameplay loop",
+      "role_prompt": "prompts/21_RELEASE_EXPANSION.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M35",
+        "M36",
+        "M37",
+        "M38"
+      ],
+      "scope": "Integration verification",
+      "deliverables": "Playable mission, functional UI/audio, damage and save",
+      "acceptance": "End-to-end run, restart, failure/retry, actual evidence; no P0/P1."
+    },
+    {
+      "id": "M40",
+      "milestone": "M4",
+      "title": "Original vertical-slice environment art",
+      "role_prompt": "prompts/19_ART_CONTENT.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/04_WEATHER_WORLD.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M3G"
+      ],
+      "scope": "Content/World/Art only, manifest",
+      "deliverables": "Cohesive district meshes/materials, lighting/POI polish, collision and LOD",
+      "acceptance": "Import/package, license manifest, navigation unaffected, documented rendering budget."
+    },
+    {
+      "id": "M41",
+      "milestone": "M4",
+      "title": "Original vehicle/character asset polish",
+      "role_prompt": "prompts/19_ART_CONTENT.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M3G"
+      ],
+      "scope": "Content/Vehicles/Art, Content/Characters/Art, manifest staging",
+      "deliverables": "Original visuals, rigs and LOD for baseline archetypes; preserve physics geometry",
+      "acceptance": "No asset copying; import, rig/LOD and collision/handling regression."
+    },
+    {
+      "id": "M42",
+      "milestone": "M4",
+      "title": "Simulation performance profiling",
+      "role_prompt": "prompts/20_QUALITY_PERFORMANCE.md",
+      "specs": [
+        "specs/03_NPC_TRAFFIC.md",
+        "specs/04_WEATHER_WORLD.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M40",
+        "M41"
+      ],
+      "scope": "Tests/Performance, Docs/TestReports; code fixes coordinated",
+      "deliverables": "Representative scenario benchmark and measured corrections, LOD/streaming budgets",
+      "acceptance": "Hardware/config and actual p95/1% low, CPU/GPU/memory, controlled comparison; no hidden misses."
+    },
+    {
+      "id": "M43",
+      "milestone": "M4",
+      "title": "Integrated regression and soak",
+      "role_prompt": "prompts/20_QUALITY_PERFORMANCE.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/03_NPC_TRAFFIC.md",
+        "specs/04_WEATHER_WORLD.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M42"
+      ],
+      "scope": "Tests/Integration, QA reports",
+      "deliverables": "Physics/NPC/weather/mission/save test matrix, 60 min target soak, edge cases",
+      "acceptance": "Actual results, no P0/P1, no NaN/Inf/crash/hang, failures not dismissed."
+    },
+    {
+      "id": "M44",
+      "milestone": "M4",
+      "title": "Package and clean-install smoke",
+      "role_prompt": "prompts/21_RELEASE_EXPANSION.md",
+      "specs": [
+        "specs/05_GAMEPLAY_PERSISTENCE.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M43"
+      ],
+      "scope": "Scripts/Release, Docs/Release, packaging config coordinated",
+      "deliverables": "Runnable packaged PC build, launch/run docs, known limitations, asset manifest review",
+      "acceptance": "Clean packaged launch, mission and save-load, license checks, actual integration SHA."
+    },
+    {
+      "id": "M4G",
+      "milestone": "M4",
+      "title": "Gate: vertical slice ready",
+      "role_prompt": "prompts/21_RELEASE_EXPANSION.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M44"
+      ],
+      "scope": "Release verification",
+      "deliverables": "Documented release decision and quality gates",
+      "acceptance": "All mandatory prior gates, playtest 10–20 min, repeat smoke, report measured performance and outstanding issues."
+    },
+    {
+      "id": "M50",
+      "milestone": "M5",
+      "title": "Bounded expansion planning",
+      "role_prompt": "prompts/21_RELEASE_EXPANSION.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/01_ARCHITECTURE.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M4G"
+      ],
+      "scope": "Docs/Design, task plan amendments",
+      "deliverables": "Expansion proposal for additional original districts/vehicles/missions; budget and interfaces",
+      "acceptance": "Evidence-based task DAG and estimates/risk; no unbounded implementation; user scope or explicit bounded direction first."
+    },
+    {
+      "id": "M51",
+      "milestone": "M5",
+      "title": "Additional vehicle archetypes",
+      "role_prompt": "prompts/07_VEHICLE_DYNAMICS.md",
+      "specs": [
+        "specs/02_PHYSICS.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M50"
+      ],
+      "scope": "Source/Vehicles config, Content/Vehicles variants",
+      "deliverables": "Additional fictional archetypes chosen in M50, calibrated per data",
+      "acceptance": "Distinct measured handling/acceleration/braking, tests by archetype and asset provenance."
+    },
+    {
+      "id": "M52",
+      "milestone": "M5",
+      "title": "District and mission expansion",
+      "role_prompt": "prompts/16_GAMEPLAY.md",
+      "specs": [
+        "specs/03_NPC_TRAFFIC.md",
+        "specs/04_WEATHER_WORLD.md",
+        "specs/05_GAMEPLAY_PERSISTENCE.md"
+      ],
+      "depends_on": [
+        "M50"
+      ],
+      "scope": "Content/World expansion + original mission data; coordinated ownership",
+      "deliverables": "One additional bounded district/mission from M50",
+      "acceptance": "Graph/streaming, gameplay/save/traffic/weather regressions and playable loop."
+    },
+    {
+      "id": "M53",
+      "milestone": "M5",
+      "title": "Console feasibility and platform abstraction",
+      "role_prompt": "prompts/21_RELEASE_EXPANSION.md",
+      "specs": [
+        "specs/01_ARCHITECTURE.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M50"
+      ],
+      "scope": "Docs/ADR and platform boundary tests; no unauthorized SDK",
+      "deliverables": "Assess input/storage/performance/SDK requirements, platform abstraction proposals",
+      "acceptance": "Evidence-based feasibility; mark unavailable SDK, no claim of console release."
+    },
+    {
+      "id": "M5G",
+      "milestone": "M5",
+      "title": "Gate: expansion regression",
+      "role_prompt": "prompts/21_RELEASE_EXPANSION.md",
+      "specs": [
+        "specs/00_VISION.md",
+        "specs/06_QUALITY.md"
+      ],
+      "depends_on": [
+        "M51",
+        "M52",
+        "M53"
+      ],
+      "scope": "Integrated verification",
+      "deliverables": "Revised build and release decision",
+      "acceptance": "Actual expanded regression and performance reports, known limits, no P0/P1."
+    }
+  ]
+}
