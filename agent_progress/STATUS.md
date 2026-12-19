@@ -1,14 +1,14 @@
 # Agent progress
 Integration branch: main
-Journal events: 5
+Journal events: 9
 
-running: 1 | todo: 47
+done: 1 | todo: 47
 
 | Task | Status | Ready | Owner | Title |
 |---|---|---|---|---|
-| M00 | running | - | build-01 | Inventory and build feasibility |
-| M01 | todo | - | - | Bootstrap runnable UE project |
-| M02 | todo | - | - | Architecture and measured interfaces |
+| M00 | done | - | build-01 | Inventory and build feasibility |
+| M01 | todo | yes | - | Bootstrap runnable UE project |
+| M02 | todo | yes | - | Architecture and measured interfaces |
 | M03 | todo | - | - | Core services and contract tests |
 | M04 | todo | - | - | Automation and evidence pipeline |
 | M05 | todo | - | - | Gate: working foundation |
@@ -56,13 +56,4 @@ running: 1 | todo: 47
 | M5G | todo | - | - | Gate: expansion regression |
 
 ## Unfinished checkpoints
-
-### M00 — running (build-01)
-- Branch: task/M00
-- Worktree: D:\Github\PROJECT UNDERWORLD\NIGHTSHIFT-CITY\.work\M00
-- Last commit: 6c19c2411fba0a2aa32ba3276e2ae1d1de0d49ae
-- Updated UTC: 2026-12-19T01:19:44+00:00
-- Lease: 2026-12-19T01:49:44+00:00
-- Last note: Verified HKCU UE 5.8.4 CL58902052, SDK 26100 and host hardware
-- Next: Probe compiler and validate DAG
 
