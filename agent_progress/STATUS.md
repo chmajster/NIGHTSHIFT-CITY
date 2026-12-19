@@ -1,14 +1,14 @@
 # Agent progress
 Integration branch: main
-Journal events: 9
+Journal events: 13
 
-done: 1 | todo: 47
+done: 1 | running: 2 | todo: 45
 
 | Task | Status | Ready | Owner | Title |
 |---|---|---|---|---|
 | M00 | done | - | build-01 | Inventory and build feasibility |
-| M01 | todo | yes | - | Bootstrap runnable UE project |
-| M02 | todo | yes | - | Architecture and measured interfaces |
+| M01 | running | - | build-01 | Bootstrap runnable UE project |
+| M02 | running | - | arch-01 | Architecture and measured interfaces |
 | M03 | todo | - | - | Core services and contract tests |
 | M04 | todo | - | - | Automation and evidence pipeline |
 | M05 | todo | - | - | Gate: working foundation |
@@ -56,4 +56,22 @@ done: 1 | todo: 47
 | M5G | todo | - | - | Gate: expansion regression |
 
 ## Unfinished checkpoints
+
+### M01 — running (build-01)
+- Branch: task/M01
+- Worktree: D:\Github\PROJECT UNDERWORLD\NIGHTSHIFT-CITY\.work\M01
+- Last commit: f60739861c04a5bd2453e4f8111cf059c8e77c59
+- Updated UTC: 2026-12-19T01:20:45+00:00
+- Lease: 2026-12-19T01:50:45+00:00
+- Last note: Bootstrap project, target files, scripts and report
+- Next: Verify engine API and flags
+
+### M02 — running (arch-01)
+- Branch: task/M02
+- Worktree: D:\Github\PROJECT UNDERWORLD\NIGHTSHIFT-CITY\.work\M02
+- Last commit: f60739861c04a5bd2453e4f8111cf059c8e77c59
+- Updated UTC: 2026-12-19T01:20:51+00:00
+- Lease: 2026-12-19T01:50:51+00:00
+- Last note: Draft ADR 002 and contract checks, no edits yet
+- Next: Check UE 5.8.4 subsystem, time, IDs and physics APIs
 
